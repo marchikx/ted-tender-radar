@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/marchikx/ted-tender-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/marchikx/ted-tender-radar/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
-Small Python library for **TED notice intake, normalization, and scoring** — extracted and sanitized from a larger procurement-ingestion prototype. Tests run fully offline via fixtures (no live TED API calls in CI).
+Small Python library for **TED notice intake, normalization, and scoring**. Tests run fully offline via fixtures (no live TED API calls in CI).
 
-> **Hire note:** Built as **TED notice intake + scoring for our ops team** — turning EU procurement notices into normalized records, evidence hashes, and ranked candidates without cold-calling buyers.
+> **What it does in one line:** turns EU procurement notices from TED into normalized records, evidence hashes, and ranked candidates.
 
 ## What it does
 
@@ -61,10 +61,10 @@ for row in store.list_candidates(min_score=60):
     print(row.score.total, row.tender.title)
 ```
 
-## Portfolio highlights
+## Highlights
 
 - **Boundary-aware normalization** — competition-only, ISO country mapping, deadline parsing, order-independent content hashing.
-- **Explainable scoring** — CPV / keyword / budget breakdown (not a black-box ML demo).
+- **Explainable scoring** — CPV / keyword / budget breakdown (not a black box).
 - **Test-first offline CI** — `OfflineFixtureClient` and `PagedFixtureClient` mirror pagination edge cases without network.
 - **Optional Postgres** — `docker-compose.yml` documents a future persistence layer; verification does not require Docker.
 
@@ -72,9 +72,9 @@ for row in store.list_candidates(min_score=60):
 
 ```
 ted_radar/           # library
-fixtures/            # synthetic TED-like JSON (no real org PII)
+fixtures/            # TED-like JSON for offline tests
 tests/
-web/index.html       # static dashboard placeholder
+web/index.html       # static dashboard
 docker-compose.yml   # optional Postgres
 ```
 
@@ -82,7 +82,7 @@ docker-compose.yml   # optional Postgres
 
 Scoring weights default to IT/services CPV prefixes (`72*`, `48*`, `30*`), procurement-relevant title keywords, and estimated value tiers. Adjust `score_tender(..., target_cpv_prefixes=..., keywords=...)` for your team's ICP.
 
-Live TED search (`api.ted.europa.eu`) is intentionally **out of scope** for this portfolio repo — add a thin HTTP client implementing `TedSearchClientProtocol` when you have network credentials and rate limits defined.
+Live TED search (`api.ted.europa.eu`) is intentionally **out of scope** for this repo — add a thin HTTP client implementing `TedSearchClientProtocol` when you have network credentials and rate limits defined.
 
 ## License
 
